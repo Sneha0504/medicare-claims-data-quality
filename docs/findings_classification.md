@@ -186,8 +186,9 @@ under a new id; this check can. On the real DE-SynPUF load it flags 494 claims (
 inpatient, 492 outpatient) in 247 pairs, every pair exactly 2 claims.
 
 What these look like, from the evidence: of the 246 outpatient pairs, only 1 has
-the same primary diagnosis (ICD9_DGNS_CD_1) on both rows and only 36 have the same
-first HCPCS procedure code. So in 245 of 246 pairs the two claims carry different
+the same primary diagnosis (ICD9_DGNS_CD_1) on both rows. For HCPCS, 36 pairs match
+on the first procedure code, but 8 of those are blank on both rows, so only 28 pairs
+actually share the same real (non-blank) HCPCS code. So in 245 of 246 pairs the two claims carry different
 diagnoses. That points away from a true resubmission and toward two separate
 same-day services at the same provider that happen to collide on the coarse key.
 The single inpatient pair is the same story: both claims share the admitting

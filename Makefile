@@ -52,7 +52,7 @@ DATASET ?= real
 record-run:
 	$(PY) scripts/record_run.py $(DATASET)
 
-# seed the run history with the three real runs, then build the HTML scorecard.
+# seed the run history with the four runs, then build the HTML scorecard.
 # Note: each call appends four new runs (the run ids are timestamp based), so the
 # history grows every time you run this. That is fine: it just extends the trend.
 scorecard:

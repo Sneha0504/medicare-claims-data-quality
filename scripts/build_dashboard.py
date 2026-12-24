@@ -444,8 +444,12 @@ def render(run, split, detection, history):
         f"at the strict claim level"
     )
 
-    # which error-level checks fired on the planted run, read from the history
-    planted_fail = history[(history["dataset_label"] == "planted")
+    # which error-level checks fired on the planted run, read from the history.
+    # Use only the latest planted run so reruns (which append more planted runs)
+    # do not pile the same checks up twice. Same latest-run pattern as the real run.
+    planted = history[history["dataset_label"] == "planted"]
+    latest_planted_id = planted.sort_values("run_timestamp")["run_id"].iloc[-1]
+    planted_fail = history[(history["run_id"] == latest_planted_id)
                            & (history["severity"] == "error")
                            & (history["status"] == "fail")]["check_name"].tolist()
     fail_text = " and ".join(planted_fail) if planted_fail else "its error-level checks"
