@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: check_results
+    description: >
+      One row per data quality check with its offending count, total and rate.
+      This is the summary table the framework reads.
+    columns:
+      - name: check_name
+        description: "Name of the check."
+        tests:
+          - not_null
+          - unique
+      - name: category
+        description: "integrity, claim_logic or inpatient_consistency."
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['integrity', 'claim_logic', 'inpatient_consistency']
+      - name: severity
+        description: "error or warn (first pass, refined in the framework stage)."
+        tests:
+          - accepted_values:
+              values: ['error', 'warn']
+      - name: n_offending
+        description: "Number of offending rows the check returned."
+        tests:
+          - not_null
+      - name: n_total
+        description: "Denominator for the rate (claims in the check's scope)."
+        tests:
+          - not_null
+      - name: rate
+        description: "n_offending divided by n_total."
+        tests:
+          - not_null
+
+  - name: check_registry
+    description: "The static list of checks with category, grain, severity and scope."
+    columns:
+      - name: check_name
+        tests:
+          - not_null
+          - unique

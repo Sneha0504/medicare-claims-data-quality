@@ -1,0 +1,26 @@
+# dbt profile for the project. The path is relative to this folder, so dbt must
+# be run from inside medicare_dq (the Makefile does this). No absolute user paths
+# are committed.
+medicare_dq:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/processed/medicare.duckdb
+      threads: 4
+    # Stage C detection test. These targets run the SAME check models against the
+    # clean base and the planted-error copy that scripts/build_planted.py writes.
+    clean_base:
+      type: duckdb
+      path: ../data/processed/medicare_clean_base.duckdb
+      threads: 4
+    planted:
+      type: duckdb
+      path: ../data/processed/medicare_planted.duckdb
+      threads: 4
+    # Stage D CI gate. scripts/ci_gate.py loads a small committed fixture into this
+    # database, then runs the checks against it. Used by the GitHub Actions workflow.
+    ci:
+      type: duckdb
+      path: ../data/processed/medicare_ci.duckdb
+      threads: 4

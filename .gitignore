@@ -1,0 +1,23 @@
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# data files (too big to track, downloaded by the script)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# duckdb database files
+*.duckdb
+*.duckdb.wal
+
+# dbt build output
+medicare_dq/target/
+medicare_dq/dbt_packages/
+medicare_dq/logs/
+medicare_dq/.user.yml
+logs/

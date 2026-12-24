@@ -1,0 +1,51 @@
+# Data quality CI. Runs the checks on the small committed clean fixture on every
+# push and once a week. The clean fixture has no error-level problems, so this
+# gate passes (green). If an error-level check ever fires, the dbt error-level
+# tests fail and ci_gate.py exits nonzero, so the build fails.
+#
+# Note on the trend: the run-history table and the scorecard trend are maintained
+# locally (run_history.duckdb is gitignored; outputs/tables/run_history.csv is the
+# committed copy). CI does not commit new history. Instead it rebuilds the
+# scorecard from the committed csv and uploads it as a build artifact.
+name: data-quality-ci
+
+on:
+  push:
+  schedule:
+    # every Monday at 06:00 UTC
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned requirements
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run the quality gate on the clean fixture
+        run: python scripts/ci_gate.py data/fixtures/clean
+
+      - name: Rebuild the scorecard from the committed run history
+        run: python scripts/build_scorecard.py
+
+      - name: Upload the scorecard and run history
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-scorecard
+          path: |
+            docs/scorecard.html
+            outputs/tables/run_history.csv

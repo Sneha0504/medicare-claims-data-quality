@@ -1,0 +1,9 @@
+check_name,planted_error_type,n_planted,tp,fp,fn,precision,recall,sources_also_flagged,precision_claim_level
+broken_links,orphan,4214,4214,0,0,1.0,1.0,0,1.0
+duplicate_keys_inpatient,duplicate,648,648,0,0,1.0,1.0,0,1.0
+duplicate_keys_inpatient,near_duplicate,343,0,,343,,0.0,0,
+duplicate_keys_outpatient,duplicate,7780,7780,0,0,1.0,1.0,0,1.0
+duplicate_keys_outpatient,near_duplicate,3871,0,,3871,,0.0,0,
+impossible_dates,bad_date,4214,4214,0,0,1.0,1.0,0,1.0
+logical_duplicates,near_duplicate,4214,4214,0,0,1.0,1.0,4214,0.5
+out_of_range,payment,4214,4214,0,0,1.0,1.0,0,1.0

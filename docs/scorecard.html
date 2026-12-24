@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Medicare Claims Data Quality Scorecard</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, Arial, sans-serif; color: #1f2937;
+         margin: 0; padding: 24px; background: #f8fafc; }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: #6b7280; font-size: 13px; margin-bottom: 16px; }
+  .cards { display: flex; gap: 12px; margin: 16px 0 20px; flex-wrap: wrap; }
+  .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px;
+           padding: 12px 16px; min-width: 150px; }
+  .card .big { font-size: 24px; font-weight: 600; }
+  .card .lbl { color: #6b7280; font-size: 12px; }
+  table { width: 100%; border-collapse: collapse; background: #fff;
+           border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden; }
+  th, td { padding: 8px 10px; font-size: 13px; text-align: left;
+            border-bottom: 1px solid #f1f5f9; }
+  th { background: #f1f5f9; color: #374151; font-weight: 600; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.mono { font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+  .sev-error { color: #b91c1c; font-weight: 600; }
+  .sev-warn { color: #92400e; }
+  .status { font-weight: 600; }
+  .status.ok { color: #15803d; }
+  .status.fail { color: #b91c1c; }
+  h2 { font-size: 15px; margin: 24px 0 8px; }
+  .note { color: #6b7280; font-size: 12px; margin-top: 16px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Medicare Claims Data Quality Scorecard</h1>
+  <div class="sub">Latest run: <strong>real</strong> at 2026-12-24 16:24
+      &middot; generated 2026-12-24 16:40</div>
+
+  <div class="cards">
+    <div class="card"><div class="big">100%</div>
+         <div class="lbl">checks passing (latest run)</div></div>
+    <div class="card"><div class="big">16</div>
+         <div class="lbl">checks tracked</div></div>
+    <div class="card"><div class="big">0</div>
+         <div class="lbl">error-level failures (latest)</div></div>
+    <div class="card"><div class="big">4</div>
+         <div class="lbl">runs in history</div></div>
+  </div>
+
+  <h2>Checks (latest run)</h2>
+  <table>
+    <thead><tr>
+      <th>check</th><th>category</th><th>severity</th>
+      <th>offending</th><th>total</th><th>rate</th>
+      <th>pass rate</th><th>status</th><th>trend</th>
+    </tr></thead>
+    <tbody>
+      <tr><td class="mono">claims_after_death</td><td>claim_logic</td><td class="sev-error">error</td><td class="num">0</td><td class="num">1,716,619</td><td class="num">0.0000%</td><td class="num">100%</td><td class="status ok">pass</td><td><svg width="120" height="28" viewBox="0 0 120 28"><polyline fill="none" stroke="#2563eb" stroke-width="1.5" points="0.0,24.0 40.0,24.0 80.0,24.0 120.0,24.0" /><circle cx="0.0" cy="24.0" r="2" fill="#2563eb" /><circle cx="40.0" cy="24.0" r="2" fill="#2563eb" /><circle cx="80.0" cy="24.0" r="2" fill="#2563eb" /><circle cx="120.0" cy="24.0" r="2" fill="#2563eb" /></svg></td></tr><tr><td class="mono">claims_no_coverage</td><td>claim_logic</td><td class="sev-warn">warn</td><td class="num">5,742</td><td class="num">1,716,619</td><td class="num">0.3345%</td><td class="num">100%</td><td class="status ok">pass</td><td><svg width="120" height="28" viewBox="0 0 120 28"><polyline fill="none" stroke="#2563eb" stroke-width="1.5" points="0.0,4.0 40.0,14.1 80.0,14.0 120.0,4.0" /><circle cx="0.0" cy="4.0" r="2" fill="#2563eb" /><circle cx="40.0" cy="14.1" r="2" fill="#2563eb" /><circle cx="80.0" cy="14.0" r="2" fill="#2563eb" /><circle cx="120.0" cy="4.0" r="2" fill="#2563eb" /></svg></td></tr><tr><td class="mono">logical_duplicates</td><td>claim_logic</td><td class="sev-warn">warn</td><td class="num">494</td><td class="num">1,694,037</td><td class="num">0.0292%</td><td class="num">100%</td><td class="status ok">pass</td><td><svg width="120" height="28" viewBox="0 0 120 28"><polyline fill="none" stroke="#2563eb" stroke-width="1.5" points="0.0,22.8 40.0,24.0 80.0,4.0 120.0,22.8" /><circle cx="0.0" cy="22.8" r="2" fill="#2563eb" /><circle cx="40.0" cy="24.0" r="2" fill="#2563eb" /><circle cx="80.0" cy="4.0" r="2" fill="#2563eb" /><circle cx="120.0" cy="22.8" r="2" fill="#2563eb" /></svg></td></tr><tr><td class="mono">outpatient_in_inpatient</td><td>claim_logic</td><td class="sev-warn">warn</td><td class="num">12,431</td><td class="num">1,583,352</td><td class="num">0.7851%</td><td class="num">100%</td><td class="status ok">pass</td><td><svg width="120" height="28" viewBox="0 0 120 28"><polyline fill="none" stroke="#2563eb" stroke-width="1.5" points="0.0,4.0 40.0,14.1 80.0,8.7 120.0,4.0" /><circle cx="0.0" cy="4.0" r="2" fill="#2563eb" /><circle cx="40.0" cy="14.1" r="2" fill="#2563eb" /><circle cx="80.0" cy="8.7" r="2" fill="#2563eb" /><circle cx="120.0" cy="4.0" r="2" fill="#2563eb" /></svg></td></tr><tr><td class="mono">overlapping_inpatient_stays</td><td>claim_logic</td><td class="sev-warn">warn</td><td class="num">8,293</td><td class="num">133,267</td><td class="num">6.2228%</td><td class="num">100%</td><td class="status ok">pass</td><td><svg width="120" height="28" viewBox="0 0 120 28"><polyline fill="none" stroke="#2563eb" stroke-width="1.5" points="0.0,4.0 40.0,14.3 80.0,11.9 120.0,4.0" /><circle cx="0.0" cy="4.0" r="2" fill="#2563eb" /><circle cx="40.0" cy="14.3" r="2" fill="#2563eb" /><circle cx="80.0" cy="11.9" r="2" fill="#2563eb" /><circle cx="120.0" cy="4.0" r="2" fill="#2563eb" /></svg></td></tr><tr><td class="mono">payment_identity_ip</td><td>claim_logic</td><td class="sev-warn">warn</td><td class="num">1,459</td><td class="num">128,351</td><td class="num">1.1367%</td><td class="num">100%</td><td class="status ok">pass</td><td><svg width="120" height="28" viewBox="0 0 120 28"><polyline fill="none" stroke="#2563eb" stroke-width="1.5" points="0.0,4.0 40.0,14.1 80.0,13.9 120.0,4.0" /><circle cx="0.0" cy="4.0" r="2" fill="#2563eb" /><circle cx="40.0" cy="14.1" r="2" fill="#2563eb" /><circle cx="80.0" cy="13.9" r="2" fill="#2563eb" /><circle cx="120.0" cy="4.0" r="2" fill="#2563eb" /></svg></td></tr><tr><td class="mono">payment_identity_op</td><td>claim_logic</td><td class="sev-warn">warn</td><td class="num">1,513,252</td><td class="num">1,583,352</td><td class="num">95.5727%</td><td class="num">100%</td><td class="status ok">pass</td><td><svg width="120" height="28" viewBox="0 0 120 28"><polyline fill="none" stroke="#2563eb" stroke-width="1.5" points="0.0,4.0 40.0,14.2 80.0,14.0 120.0,4.0" /><circle cx="0.0" cy="4.0" r="2" fill="#2563eb" /><circle cx="40.0" cy="14.2" r="2" fill="#2563eb" /><circle cx="80.0" cy="14.0" r="2" fill="#2563eb" /><circle cx="120.0" cy="4.0" r="2" fill="#2563eb" /></svg></td></tr><tr><td class="mono">covered_days_vs_los</td><td>inpatient_consistency</td><td class="sev-warn">warn</td><td class="num">7,081</td><td class="num">133,139</td><td class="num">5.3185%</td><td class="num">100%</td><td class="status ok">pass</td><td><svg width="120" height="28" viewBox="0 0 120 28"><polyline fill="none" stroke="#2563eb" stroke-width="1.5" points="0.0,4.0 40.0,13.9 80.0,13.8 120.0,4.0" /><circle cx="0.0" cy="4.0" r="2" fill="#2563eb" /><circle cx="40.0" cy="13.9" r="2" fill="#2563eb" /><circle cx="80.0" cy="13.8" r="2" fill="#2563eb" /><circle cx="120.0" cy="4.0" r="2" fill="#2563eb" /></svg></td></tr><tr><td class="mono">broken_links</td><td>integrity</td><td class="sev-error">error</td><td class="num">0</td><td class="num">1,716,619</td><td class="num">0.0000%</td><td class="num">75%</td><td class="status ok">pass</td><td><svg width="120" height="28" viewBox="0 0 120 28"><polyline fill="none" stroke="#2563eb" stroke-width="1.5" points="0.0,24.0 40.0,24.0 80.0,4.0 120.0,24.0" /><circle cx="0.0" cy="24.0" r="2" fill="#2563eb" /><circle cx="40.0" cy="24.0" r="2" fill="#2563eb" /><circle cx="80.0" cy="4.0" r="2" fill="#2563eb" /><circle cx="120.0" cy="24.0" r="2" fill="#2563eb" /></svg></td></tr><tr><td class="mono">duplicate_keys_inpatient</td><td>integrity</td><td class="sev-warn">warn</td><td class="num">256</td><td class="num">133,267</td><td class="num">0.1921%</td><td class="num">100%</td><td class="status ok">pass</td><td><svg width="120" height="28" viewBox="0 0 120 28"><polyline fill="none" stroke="#2563eb" stroke-width="1.5" points="0.0,20.0 40.0,24.0 80.0,4.0 120.0,20.0" /><circle cx="0.0" cy="20.0" r="2" fill="#2563eb" /><circle cx="40.0" cy="24.0" r="2" fill="#2563eb" /><circle cx="80.0" cy="4.0" r="2" fill="#2563eb" /><circle cx="120.0" cy="20.0" r="2" fill="#2563eb" /></svg></td></tr><tr><td class="mono">duplicate_keys_outpatient</td><td>integrity</td><td class="sev-warn">warn</td><td class="num">43,968</td><td class="num">1,583,352</td><td class="num">2.7769%</td><td class="num">100%</td><td class="status ok">pass</td><td><svg width="120" height="28" viewBox="0 0 120 28"><polyline fill="none" stroke="#2563eb" stroke-width="1.5" points="0.0,4.0 40.0,24.0 80.0,16.9 120.0,4.0" /><circle cx="0.0" cy="4.0" r="2" fill="#2563eb" /><circle cx="40.0" cy="24.0" r="2" fill="#2563eb" /><circle cx="80.0" cy="16.9" r="2" fill="#2563eb" /><circle cx="120.0" cy="4.0" r="2" fill="#2563eb" /></svg></td></tr><tr><td class="mono">impossible_dates</td><td>integrity</td><td class="sev-error">error</td><td class="num">0</td><td class="num">1,716,619</td><td class="num">0.0000%</td><td class="num">75%</td><td class="status ok">pass</td><td><svg width="120" height="28" viewBox="0 0 120 28"><polyline fill="none" stroke="#2563eb" stroke-width="1.5" points="0.0,24.0 40.0,24.0 80.0,4.0 120.0,24.0" /><circle cx="0.0" cy="24.0" r="2" fill="#2563eb" /><circle cx="40.0" cy="24.0" r="2" fill="#2563eb" /><circle cx="80.0" cy="4.0" r="2" fill="#2563eb" /><circle cx="120.0" cy="24.0" r="2" fill="#2563eb" /></svg></td></tr><tr><td class="mono">missing_required_fields</td><td>integrity</td><td class="sev-warn">warn</td><td class="num">22,112</td><td class="num">1,716,619</td><td class="num">1.2881%</td><td class="num">100%</td><td class="status ok">pass</td><td><svg width="120" height="28" viewBox="0 0 120 28"><polyline fill="none" stroke="#2563eb" stroke-width="1.5" points="0.0,4.0 40.0,24.0 80.0,24.0 120.0,4.0" /><circle cx="0.0" cy="4.0" r="2" fill="#2563eb" /><circle cx="40.0" cy="24.0" r="2" fill="#2563eb" /><circle cx="80.0" cy="24.0" r="2" fill="#2563eb" /><circle cx="120.0" cy="4.0" r="2" fill="#2563eb" /></svg></td></tr><tr><td class="mono">orphan_segment_rows</td><td>integrity</td><td class="sev-warn">warn</td><td class="num">470</td><td class="num">1,583,352</td><td class="num">0.0297%</td><td class="num">100%</td><td class="status ok">pass</td><td><svg width="120" height="28" viewBox="0 0 120 28"><polyline fill="none" stroke="#2563eb" stroke-width="1.5" points="0.0,4.0 40.0,24.0 80.0,24.0 120.0,4.0" /><circle cx="0.0" cy="4.0" r="2" fill="#2563eb" /><circle cx="40.0" cy="24.0" r="2" fill="#2563eb" /><circle cx="80.0" cy="24.0" r="2" fill="#2563eb" /><circle cx="120.0" cy="4.0" r="2" fill="#2563eb" /></svg></td></tr><tr><td class="mono">out_of_range</td><td>integrity</td><td class="sev-warn">warn</td><td class="num">5,236</td><td class="num">1,716,619</td><td class="num">0.3050%</td><td class="num">100%</td><td class="status ok">pass</td><td><svg width="120" height="28" viewBox="0 0 120 28"><polyline fill="none" stroke="#2563eb" stroke-width="1.5" points="0.0,4.0 40.0,24.0 80.0,7.9 120.0,4.0" /><circle cx="0.0" cy="4.0" r="2" fill="#2563eb" /><circle cx="40.0" cy="24.0" r="2" fill="#2563eb" /><circle cx="80.0" cy="7.9" r="2" fill="#2563eb" /><circle cx="120.0" cy="4.0" r="2" fill="#2563eb" /></svg></td></tr><tr><td class="mono">out_of_window_dates</td><td>integrity</td><td class="sev-warn">warn</td><td class="num">1,070</td><td class="num">1,716,619</td><td class="num">0.0623%</td><td class="num">100%</td><td class="status ok">pass</td><td><svg width="120" height="28" viewBox="0 0 120 28"><polyline fill="none" stroke="#2563eb" stroke-width="1.5" points="0.0,4.0 40.0,24.0 80.0,24.0 120.0,4.0" /><circle cx="0.0" cy="4.0" r="2" fill="#2563eb" /><circle cx="40.0" cy="24.0" r="2" fill="#2563eb" /><circle cx="80.0" cy="24.0" r="2" fill="#2563eb" /><circle cx="120.0" cy="4.0" r="2" fill="#2563eb" /></svg></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Run history</h2>
+  <table>
+    <thead><tr><th>run</th><th>dataset</th><th>error-level failures</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">2026-12-24 16:23</td><td>real</td><td class="num">0</td></tr><tr><td class="mono">2026-12-24 16:23</td><td>clean_base</td><td class="num">0</td></tr><tr><td class="mono">2026-12-24 16:23</td><td>planted</td><td class="num">2</td></tr><tr><td class="mono">2026-12-24 16:24</td><td>real</td><td class="num">0</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    Pass rate is the share of recorded runs in which a check passed. Status rule:
+    an error-level check fails when it finds anything (offending &gt; 0); warn-level
+    checks are informational and always pass. The trend sparkline shows each check's
+    offending count across runs, oldest on the left.<br />
+    Data is synthetic CMS DE-SynPUF (not real patients). Counts reflect the
+    synthetic structure and the planted-error detection runs, not production
+    Medicare data.
+  </div>
+</div>
+</body>
+</html>

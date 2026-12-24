@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw DE-SynPUF tables loaded from the CMS CSVs by load_duckdb.py."
+    schema: main
+    tables:
+      - name: raw_beneficiary
+      - name: raw_inpatient
+      - name: raw_outpatient

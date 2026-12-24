@@ -1,0 +1,21 @@
+name: 'medicare_dq'
+version: '1.0.0'
+config-version: 2
+
+profile: 'medicare_dq'
+
+model-paths: ["models"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  medicare_dq:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+    checks:
+      +materialized: view

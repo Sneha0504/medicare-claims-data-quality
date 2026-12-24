@@ -1,0 +1,32 @@
+# Detection demo. Runs the same quality gate on the PLANTED fixture, which has
+# known bad_date and orphan errors. The error-level checks (impossible_dates and
+# broken_links) fire, so ci_gate.py exits nonzero and this run is EXPECTED to fail
+# (red). It shows the gate really catches planted errors. Run it by hand from the
+# Actions tab (workflow_dispatch).
+name: detection-demo-expected-fail
+
+on:
+  workflow_dispatch:
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  planted-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned requirements
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run the quality gate on the planted fixture (expected to fail)
+        run: python scripts/ci_gate.py data/fixtures/planted
